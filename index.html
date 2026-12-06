@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="img/cover_col.jpg">
+<title>Сумасшедшая семейка</title>
+
+<style>
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:GV;src:url(fonts/great-vibes-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-04FF;font-display:swap}
+@font-face{font-family:GV;src:url(fonts/great-vibes-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Prata;src:url(fonts/prata-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-04FF;font-display:swap}
+@font-face{font-family:Prata;src:url(fonts/prata-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-cyrillic-500-normal.woff2) format("woff2");font-weight:500;unicode-range:U+0400-04FF;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-cyrillic-700-normal.woff2) format("woff2");font-weight:700 800;unicode-range:U+0400-04FF;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2");font-weight:700 800;font-display:swap}
+/* VOICE: тёплый семейный праздник, немного озорства
+   IDEA: новогодний барабан лотереи — тянешь билет и узнаёшь, кого наряжаешь
+   PICTURE: большой барабан с окошком, в котором крутятся имена
+   COLOUR and TYPE: клюквенный фон, снежно-белые карточки, мандариновый акцент; Prata,serif + Manrope
+   LAYOUT: заголовок, барабан, сетка «кто ты», правила */
+:root{color-scheme:light dark;--bg:#0f3b30;--deep:#0a2a22;--card:light-dark(#fff8ef,#12332b);--ink:light-dark(#151515,#f3efe8);--soft:light-dark(#7a5a5f,#c9a9ad);--acc:#c9a25e;--snow:#fff8ef}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--snow);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Prata,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* VOICE: семейный глянец с иронией
+   IDEA: обложка на весь экран, дальше страницы-события, потом 2027 и правила игры
+   PICTURE: цветное фото семьи с SUPER и рукописным «семейка»
+   COLOUR and TYPE: изумруд, слоновая кость, золото; Bodoni Moda, Prata, Great Vibes, Manrope
+   LAYOUT: экран за экраном, ширина телефона, на компьютере по центру */
+.mag{--velvet:#0f3b30;--deep:#0a2a22;--gold:#c9a25e;--gold2:#9a7535;--paper:#f3efe8;--ink:#151515;background:var(--deep);color:var(--paper);font-family:Manrope,system-ui,sans-serif}
+.scr{container-type:inline-size;width:min(100%,560px);margin:0 auto}
+.cv{min-height:100svh;display:flex;flex-direction:column;background:#111}
+.cv .ph{position:relative;flex:none}
+.cv .ph img{display:block;width:100%;height:auto}
+.cv .ph::before{content:"";position:absolute;inset:0 0 auto;height:40%;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent);z-index:1}
+.cv .ph::after{content:"";position:absolute;inset:auto 0 0;height:16%;background:linear-gradient(180deg,transparent,#111);z-index:1}
+.m-super{position:absolute;z-index:2;top:3%;left:0;right:0;text-align:center;font:900 27cqw/.8 Bodoni,serif;color:#fff;letter-spacing:-.03em;animation:drop 1.1s cubic-bezier(.2,.8,.2,1) both}
+.m-sem{position:absolute;z-index:3;top:18.5%;right:6%;font:400 19cqw/1 GV,cursive;color:var(--gold);transform:rotate(-7deg);text-shadow:0 2px 12px rgba(0,0,0,.55);animation:ink 1.2s .5s both}
+@keyframes drop{from{opacity:0;transform:translateY(-30px)}}
+@keyframes ink{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.m-strip{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3.2cqw;padding:4cqw 6cqw 5cqw;color:#fff}
+.m-row{display:flex;align-items:flex-end;gap:3cqw;flex-wrap:wrap}
+.m-year{font:900 15cqw/.8 Bodoni,serif}
+.m-pw{font:400 3.6cqw/1.1 Bodoni,serif;text-transform:uppercase;letter-spacing:.06em;padding-bottom:1cqw}
+.m-ed{font:400 7.2cqw/1.1 Prata,serif;text-transform:uppercase}
+.m-ed i{font:400 9cqw/1 GV,cursive;color:var(--gold);font-style:normal;text-transform:none;margin-left:2cqw}
+.m-fam{font:400 3.3cqw/1.3 Prata,serif;white-space:nowrap;letter-spacing:.01em;color:#fff;border-top:1px solid rgba(201,162,94,.5);padding-top:3cqw}
+.m-for{font:500 3.4cqw Manrope,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#bbb}
+.m-for b{display:block;font:400 5.4cqw/1.2 Prata,serif;letter-spacing:.02em;color:#fff;margin-top:1.4cqw}
+.hint{margin-top:4cqw;text-align:center;font:700 3.2cqw Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.hint span{display:block;font-size:6cqw;margin-top:1cqw;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.pg{background:var(--velvet);color:var(--paper);padding:0 0 9cqw;border-bottom:1px solid rgba(201,162,94,.35);overflow:hidden}
+
+.pg .im{overflow:hidden}
+.pg img{display:block;width:100%;max-height:78svh;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.12) brightness(1.03);transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.75,.2,1)}
+.pg.on img{transform:scale(1)}
+.pg .bd{padding:0 6cqw}
+.pg .no{display:flex;justify-content:space-between;font:500 3cqw Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin:5cqw 0 2cqw}
+.pg h2{margin:0;font:400 12cqw/.95 Prata,serif;text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:anywhere}
+.pg h2.inl{font-size:10cqw;white-space:nowrap}.pg h2.inl i{display:inline;margin:0 0 0 2.5cqw;font-size:11cqw}
+.pg h2.long{font-size:9.6cqw;white-space:nowrap}
+.pg h2 i{display:block;font:400 13cqw/1 GV,cursive;font-style:normal;text-transform:none;color:var(--gold);margin:-1cqw 0 0 14cqw}
+.pg:nth-child(even) h2 i{color:var(--gold)}
+.pg p{margin:4cqw 0 0;font:500 4.5cqw/1.55 Manrope,sans-serif}
+.fact{margin-top:5cqw;border-left:3px solid var(--gold);padding:1cqw 0 1cqw 4cqw}
+.fact small{display:block;font:700 2.9cqw Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.pg:nth-child(even) .fact small{color:var(--gold)}
+.fact b{display:block;font:400 5.4cqw/1.3 Prata,serif;margin-top:1cqw}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw;margin-top:6cqw;text-align:center}
+.stats div{border-top:1px solid currentColor;padding-top:3cqw}
+.stats b{display:block;font:900 12cqw/1 Bodoni,serif}
+.stats span{font:500 3.2cqw/1.3 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.1em;opacity:.75}
+.tbc{display:block;margin-top:5cqw;font:400 12cqw/1 GV,cursive;color:var(--gold)}
+.pg .bd>*{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.pg.on .bd>*{opacity:1;transform:none}
+.pg.on .bd>*:nth-child(2){transition-delay:.12s}.pg.on .bd>*:nth-child(3){transition-delay:.26s}.pg.on .bd>*:nth-child(4){transition-delay:.4s}.pg.on .bd>*:nth-child(5){transition-delay:.55s}
+.dos{padding:16cqw 7cqw 14cqw;text-align:center;background:var(--deep);border-bottom:1px solid rgba(201,162,94,.35)}.dos .k{font:700 3cqw Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}.dos h2{margin:3cqw 0 0;font:400 13cqw/.95 Prata,serif;text-transform:uppercase}.dos h2 i{display:block;font:400 13cqw/1 GV,cursive;font-style:normal;text-transform:none;color:var(--gold)}.dos p{margin:5cqw auto 0;max-width:22em;font:500 4.4cqw/1.55 Manrope,sans-serif;color:#cfdcd6}
+.y27{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10cqw 7cqw;background:radial-gradient(90% 60% at 50% 40%,#1b5a49,var(--deep))}
+.y27 .k{font:700 3.2cqw Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.yr{font:900 34cqw/.85 Bodoni,serif;margin:4cqw 0 2cqw;display:flex;overflow:hidden}
+.yr span{display:inline-block}
+.yr .last{position:relative;display:inline-block;height:.85em;overflow:hidden;vertical-align:top}
+.yr .last em{display:block;font-style:normal;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
+.y27.on .yr .last em{transform:translateY(-50%)}
+.y27 p{text-wrap:balance;font:400 6cqw/1.3 Prata,serif;margin:0;max-width:16em}
+.y27 p i{font:400 9cqw/1 GV,cursive;color:var(--gold);font-style:normal}
+.big{margin-top:8cqw;background:var(--gold);color:#111;border:0;padding:16px 30px;font:700 15px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;min-height:52px;cursor:pointer}
+.big:hover{filter:brightness(1.08)}
+.rules{padding:12cqw 6cqw 14cqw;background:var(--velvet)}
+.rules h2{margin:0;text-align:center;font:400 12cqw/.95 Prata,serif;text-transform:uppercase}
+.rules h2 i{display:block;font:400 13cqw/1 GV,cursive;font-style:normal;text-transform:none;color:var(--gold)}
+.st{display:grid;grid-template-columns:auto 1fr;gap:4cqw;align-items:start;margin-top:7cqw;opacity:0;transform:translateX(-30px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.st.on{opacity:1;transform:none}
+.st .n{width:13cqw;height:13cqw;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:900 6.5cqw Bodoni,serif;color:var(--gold)}
+.st.on .n{animation:pop .5s .1s both}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.st b{display:block;font:400 6.2cqw/1.15 Prata,serif}
+.st p{margin:1.5cqw 0 0;font:500 4.3cqw/1.5 Manrope,sans-serif;color:#d9e3df}
+.rules .go{display:flex;justify-content:center;opacity:0;transition:opacity .6s}
+.rules .go.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.pg .bd>*,.st,.rules .go{opacity:1;transform:none}}
+</style>
+<div class="mag" id="intro">
+<style>
+.inv{min-height:100svh;display:grid;place-items:center;padding:8cqw 5cqw;background:radial-gradient(80% 50% at 50% 30%,#1d6553,var(--velvet) 60%,var(--deep));position:relative;overflow:hidden}
+.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px 2px rgba(201,162,94,.8);animation:tw 2.6s infinite ease-in-out;opacity:0}
+@keyframes tw{50%{opacity:1;transform:scale(1.6)}}
+.card{position:relative;width:100%;background:#f6f1e7;color:#1b1b1b;padding:16cqw 7cqw 14cqw;text-align:center;outline:1.5px solid var(--gold);outline-offset:-3cqw;box-shadow:0 30px 60px rgba(0,0,0,.45);animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+.card::before{content:"";position:absolute;inset:4.6cqw;border:1px solid rgba(154,117,53,.45);pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}}
+.card .k{font:700 2.9cqw Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+.card .ttl{font:400 16cqw/1 GV,cursive;color:var(--gold2);margin:0}
+.card .sub{font:400 5.2cqw/1.2 Prata,serif;text-transform:uppercase;margin-top:1cqw}
+.card .yr2{font:900 30cqw/.9 Bodoni,serif;margin:5cqw 0 2cqw}
+.card p{font:500 4.2cqw/1.55 Manrope,sans-serif;margin:4cqw 0 0;color:#333}
+.dl{display:grid;gap:2.4cqw;margin:6cqw 0 0;text-align:left;border-top:1px solid rgba(154,117,53,.4);padding-top:5cqw}
+.dl div{display:grid;grid-template-columns:24cqw 1fr;gap:3cqw;align-items:baseline}
+.dl dt{font:700 2.9cqw Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.dl dd{margin:0;font:400 4.4cqw/1.35 Prata,serif}
+.card .big{margin-top:7cqw}
+.to{font:500 3.4cqw Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#777;margin-top:3cqw}.to b{font:400 4.6cqw Prata,serif;letter-spacing:.02em;text-transform:none;color:#1b1b1b}
+.sum{padding:14cqw 6cqw;background:var(--deep);text-align:center}
+.sum .k{font:700 3cqw Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.sum h2{margin:2cqw 0 0;font:400 11cqw/.95 Prata,serif;text-transform:uppercase}
+.sum h2 i{display:block;font:400 13cqw/1 GV,cursive;font-style:normal;text-transform:none;color:var(--gold)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7cqw 5cqw;margin-top:9cqw}
+.nums div{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.nums.on div{opacity:1;transform:none}
+.nums b{display:block;font:900 17cqw/1 Bodoni,serif;color:var(--paper)}
+.nums span{display:block;margin-top:1.5cqw;font:500 3.7cqw/1.35 Manrope,sans-serif;color:#cfdcd6}
+.sum .nx{margin-top:11cqw;font:400 6cqw/1.3 Prata,serif}
+.sum .nx i{font:400 9cqw GV,cursive;color:var(--gold);font-style:normal}
+.sum .ar{display:block;margin-top:3cqw;color:var(--gold);font-size:7cqw;animation:bob 1.6s infinite}
+</style>
+<section class="scr inv" id="invite">
+  <div class="card">
+        <div class="ttl">Приглашение</div>
+    <div class="sub">на встречу Нового года</div>
+    <div class="yr2">2027</div>
+    <div class="to">Кому: <b>SUPER семейке</b></div>
+<button class="big" id="openInv" type="button">Открыть</button>
+  </div>
+</section>
+  <section class="scr cv" aria-label="Обложка">
+    <div class="ph">
+      <img src="img/cover_col.jpg" alt="Вся семья в праздничных колпаках">
+      <div class="m-super">SUPER</div>
+      <div class="m-sem">семейка</div>
+    </div>
+    <div class="m-strip">
+      <div class="m-row"><span class="m-year">2026</span><span class="m-ed">Специальный<i>выпуск</i></span></div>
+      <div class="m-fam">Закировы · Муллагалиевы · Фазлыевы · Талиповы</div>
+      <div class="hint">Кто приглашён — листай<span>↓</span></div>
+    </div>
+  </section>
+  <section class="scr dos">
+    <div class="k">Служба безопасности праздника</div>
+    <h2>Досье<i>на гостей</i></h2>
+    <p>Прежде чем пустить всех за один стол, мы проверили каждого. Вот что удалось выяснить.</p>
+  </section>
+  <div id="story"></div>
+  <section class="scr y27" id="y27">
+    <div class="k">Все проверены. Все допущены</div>
+    <div class="yr" aria-label="2027"><span>202</span><span class="last"><em>6<br>7</em></span></div>
+    <p>На носу <i>двадцать седьмой</i>. Говорят, год будет непростой. Встречать его в обычной одежде — неуважение.</p>
+    <button class="big" id="openRules" type="button">Получить задание</button>
+  </section>
+  <section class="scr rules" id="rules" hidden>
+    <h2>Правила<i>игры</i></h2>
+    <div class="st"><div class="n">1</div><div><b>Тянем жребий</b><p>Нажимаешь на себя, крутишь колесо — и узнаёшь, кто из семейки достался тебе.</p></div></div>
+    <div class="st"><div class="n">2</div><div><b>Выбираем костюм</b><p>Придумываешь, в каком образе он встретит Новый год. Костюм можно купить, заказать, взять напрокат или сшить — главное, чтобы был.</p></div></div>
+    <div class="st"><div class="n">3</div><div><b>Самат и Салим — команда</b><p>Мальчишки тянут вместе и делают один костюм на двоих. Родители помогают, но идеи — мальчишек.</p></div></div>
+    <div class="st"><div class="n">4</div><div><b>Тимур дарит издалека</b><p>Его не будет за столом, но жребий он тянет со всеми и отправляет костюм своему человеку заранее.</p></div></div>
+    <div class="st"><div class="n">5</div><div><b>Аливка — вне конкурса</b><p>Её костюм не обсуждается. Он заранее лучший.</p></div></div>
+    <div class="st"><div class="n">6</div><div><b>Секрет до праздника</b><p>Никому не рассказывай, кто тебе выпал. Вручаем в новогоднюю ночь.</p></div></div>
+    <div class="go"><button class="big" id="startGame" type="button">Всё ясно — к жребию</button></div>
+  </section>
+</div>
+<div id="game" hidden>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{font-size:17px;max-width:34em;color:#d9e3df;margin:14px 0 0}
+.wh{display:flex;flex-direction:column;align-items:center;text-align:center}
+.wh h1{margin:0}.wh #wtxt{max-width:26em}
+.wheelbox{position:relative;width:min(88vw,440px);aspect-ratio:1;margin:22px auto 6px}
+.wheelbox svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+#wrot{transition:transform 5.2s cubic-bezier(.12,.75,.12,1)}
+.ptr{position:absolute;z-index:2;left:50%;top:-6px;width:0;height:0;margin-left:-16px;border-left:16px solid transparent;border-right:16px solid transparent;border-top:34px solid #c9a25e;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+#boxslot{width:100%;max-width:440px}
+#boxslot .box{text-align:center}#boxslot .row{justify-content:center}
+.rmodal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(5,20,16,.82);backdrop-filter:blur(4px)}
+.rmodal[hidden]{display:none}
+.rcard{width:min(92vw,420px);background:#f6f1e7;color:#151515;text-align:center;padding:30px 22px 26px;outline:1.5px solid #c9a25e;outline-offset:-10px;box-shadow:0 30px 60px rgba(0,0,0,.5);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.rbig{width:210px;height:210px;margin:0 auto 18px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 5px #c9a25e,0 0 40px 8px rgba(201,162,94,.55);background:#0f3b30;display:grid;place-items:center;color:#fff;font:400 72px Prata,serif;animation:pop .7s .15s both}
+.rbig img{width:100%;height:100%;object-fit:cover;display:block}
+.rk{font:700 12px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9a7535}
+.rname{font:400 44px/1.05 Prata,serif;color:#151515;margin-top:6px}
+.rnick{font:400 34px/1.1 GV,cursive;color:#9a7535;margin-top:2px;min-height:10px}
+.rjoke{font:400 19px/1.35 Prata,serif;color:#151515;margin:16px 0 0;padding:12px 0;border-top:1px solid rgba(154,117,53,.35);border-bottom:1px solid rgba(154,117,53,.35)}.rjoke:empty{display:none}.rjoke::before{content:"Учти";display:block;font:700 11px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9a7535;margin-bottom:4px}
+.rnote{font:500 15px/1.5 Manrope,sans-serif;color:#444;margin:12px 0 4px}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.95)}}
+.drum{position:relative;background:radial-gradient(120% 90% at 30% 20%,#e6c98f,#c9a25e 45%,#8a6a2e);border-radius:32px;padding:22px;box-shadow:0 18px 0 var(--deep),0 30px 60px rgba(0,0,0,.35)}
+.drum::before,.drum::after{content:"";position:absolute;top:50%;width:18px;height:70px;margin-top:-35px;background:#5a3a1a;border-radius:9px}
+.drum::before{left:-12px}.drum::after{right:-12px}
+.win{position:relative;height:180px;overflow:hidden;border-radius:20px;background:var(--snow);box-shadow:inset 0 8px 18px rgba(0,0,0,.25)}
+.win::before,.win::after{content:"";position:absolute;left:0;right:0;height:60px;z-index:2;pointer-events:none}
+.win::before{top:0;background:linear-gradient(#fff8ef,rgba(255,248,239,0))}
+.win::after{bottom:0;background:linear-gradient(rgba(255,248,239,0),#fff8ef)}
+.line{position:absolute;left:12px;right:12px;top:50%;height:60px;margin-top:-30px;border:3px solid var(--acc);border-radius:14px;z-index:3}
+.reel{position:absolute;left:0;right:0;top:0;will-change:transform}
+.reel div{height:60px;display:grid;place-items:center;font:28px Prata,serif;color:#0f3b30}
+.cap{margin:14px 4px 0;color:#1a1a1a;font-weight:800;text-align:center}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="band" id="wheel" hidden><div class="wrap wh">
+  <h1>Колесо фортуны</h1>
+  <p id="wtxt">Крути — и колесо решит, кого ты наряжаешь в новогоднюю ночь.</p>
+  <div class="wheelbox" aria-live="polite">
+    <div class="ptr"></div>
+    <svg id="wsvg" viewBox="-200 -200 400 400"><g id="wrot"></g><circle r="26" fill="#0a2a22" stroke="#c9a25e" stroke-width="4"/><text y="7" text-anchor="middle" font-family="GV,cursive" font-size="22" fill="#c9a25e">S</text></svg>
+  </div>
+  <div id="boxslot"></div>
+</div></header>
+<div class="rmodal" id="rmodal" hidden><div class="rcard">
+  <div class="rbig" id="rbig"></div>
+  <div class="rk">Ты выбираешь костюм для</div>
+  <div class="rname" id="rname"></div>
+  <div class="rnick" id="rnick"></div>
+  <p class="rjoke" id="rjoke"></p>
+  <p class="rnote" id="rnote"></p>
+  <button class="spin" type="button" id="rclose">Понятно, молчу</button>
+</div></div>
+
+<style>
+.who{background:var(--deep)}
+.who h2{font-size:clamp(32px,4vw,44px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:22px}
+.grp{border:2px dashed rgba(255,248,239,.35);border-radius:26px;padding:12px}
+.grp h4{margin:0 0 10px 6px;font:22px Prata,serif;color:#e6c98f}
+.cpl .pair{position:relative}.cpl .pair::after{content:'&';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--acc);color:#151515;display:grid;place-items:center;font:20px Prata,serif;pointer-events:none}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.p{background:var(--card);color:var(--ink);border:0;border-radius:20px;padding:16px 12px;display:grid;justify-items:center;gap:10px;min-height:44px;transition:transform .15s}
+.p:hover{transform:translateY(-3px)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.p:hover .av{transform:rotate(-6deg) scale(1.06)}
+.p[aria-pressed=true] .av{transform:scale(1.1);box-shadow:0 0 0 3px #c9a25e,0 0 22px 6px rgba(201,162,94,.7)}
+.p[aria-pressed=true]{outline:4px solid var(--acc)}
+.av{width:112px;height:112px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #c9a25e,0 0 0 6px rgba(201,162,94,.25);transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s;display:grid;place-items:center;font:28px Prata,serif;color:#fff}
+.p b{font-size:17px;text-align:center;line-height:1.2}
+.p small{color:var(--soft);font-size:13px;text-align:center}
+.star{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:12px 16px;align-items:center;background:linear-gradient(120deg,#e6c98f,#c9a25e);color:#151515;border-radius:26px;padding:16px 20px;max-width:620px}
+.star>div{flex:1 1 220px}.star b{font:24px Prata,serif;font-weight:400}.star p{margin:2px 0 0}.star .av{flex:none}
+.box{margin-top:22px;background:var(--card);color:var(--ink);border-radius:22px;padding:22px;display:none;max-width:560px}
+.box.on{display:block}
+.stat{text-align:center;min-height:100svh;display:grid;place-items:center}
+.stat[hidden],[hidden]{display:none!important}
+.stat .wrap{width:100%;margin:0 auto}
+.ingame{font:400 clamp(44px,13vw,72px)/1 Prata,serif!important;text-transform:uppercase;letter-spacing:.02em;margin:10px 0 0!important}
+.kidsnote{text-wrap:balance;margin:34px auto 0;max-width:24em;font:500 14px/1.5 Manrope,sans-serif;color:#b9c9c3;border-top:1px solid rgba(201,162,94,.35);padding-top:16px}
+.shush{font:400 34px/1.1 GV,cursive;color:#c9a25e;margin:18px 0 0}.stat .wrap{max-width:620px}
+.sk{font:700 12px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a25e}
+.stat h2{margin:8px 0 0;font-size:clamp(32px,8vw,46px)}
+.sbar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);margin:22px auto 10px;max-width:420px;overflow:hidden}.sbar span{display:block;height:100%;width:0;background:#c9a25e;border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.scount{font:400 20px/1.4 Prata,serif;margin:14px auto 0;max-width:24em;text-wrap:balance}
+.scols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:24px;text-align:left}
+.scols h3{font:700 12px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c9a25e;margin:0 0 10px}
+.scols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.scols li{display:flex;align-items:center;gap:10px;font:500 16px Manrope,sans-serif;background:rgba(255,255,255,.06);border-radius:12px;padding:8px 12px}
+.scols li img,.scols li i{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:#c9a25e;display:grid;place-items:center;font:400 16px Prata,serif;font-style:normal;color:#111}
+.scols li.ok::after{content:"✓";margin-left:auto;color:#c9a25e;font-weight:800}
+.msg{margin:22px auto 16px;max-width:420px;background:#f6f1e7;color:#151515;border-radius:18px 18px 18px 4px;padding:16px 18px;font:500 17px/1.5 Manrope,sans-serif;text-align:left}
+.back2{display:block;margin:18px auto 0;background:none;border:0;color:#c9a25e;font:700 15px Manrope,sans-serif;min-height:44px;cursor:pointer}
+.sfoot{margin:22px 0 4px;color:#d9e3df;font-size:16px}
+.p .tag{display:none;font:700 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#0f3b30;background:#c9a25e;border-radius:99px;padding:3px 9px}
+.p.done .tag{display:inline-block}.p.done .av{filter:grayscale(.6)}
+.steps{margin:12px 0 0;font-size:17px;line-height:1.6;color:#d9e3df}
+.back{background:none;border:0;color:#6b7a75;font:600 14px Manrope,sans-serif;padding:0 0 12px;min-height:40px;cursor:pointer}
+#boxslot .box{margin-top:18px}
+.box label{font-weight:800;display:block;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row input{flex:1 1 200px;font:16px Manrope,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #e6cfc4;background:#fff;color:#151515;min-height:44px}
+.spin{background:var(--acc);color:#151515;border:0;border-radius:12px;padding:12px 22px;font-weight:800;min-height:44px}
+.err{color:#b3261e;font-weight:700;margin:10px 0 0;min-height:1.5em}
+.res{margin-top:16px;display:none}
+.res.on{display:block}
+.rav{width:110px;height:110px;border-radius:50%;overflow:hidden;margin:0 auto 10px;box-shadow:0 0 0 4px #c9a25e;display:none}.rav.on{display:block;animation:pop .6s both}.rav img{width:100%;height:100%;object-fit:cover}@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.res{text-align:center}
+.res h3{font:clamp(30px,5vw,40px)/1.1 Prata,serif;margin:4px 0 6px;color:#0f3b30}
+</style>
+<section class="band stat" id="stat" hidden><div class="wrap">
+  <div class="sk">Последний шаг</div>
+  <h2 class="ingame">Ты в игре</h2>
+  <p class="scount">Теперь напиши в Максе, что ты в игре.</p>
+  <p class="shush">Кто тебе попался — ни слова.</p>
+  <button class="back2" type="button" id="sback">Вернуться к семейке</button>
+</div></section>
+<section class="band who" id="who"><div class="wrap">
+  <h2>Кто ты из семейки?</h2>
+  <p class="steps">Нажми на себя — и колесо фортуны решит, кого ты наряжаешь.</p>
+  <div class="grid" id="grid"></div>
+  <div class="star"><span class="av"><img src="av/aliv.jpg" alt=""></span><div><b>Аливка — вне конкурса</b><p>Главная звезда праздника. Наряжается сама, и её костюм не обсуждается: он всегда лучший.</p></div></div>
+  <div class="box" id="box">
+    <button type="button" class="back" id="back">← Это не я, выбрать заново</button>
+    <label id="lbl">Готов(а)?</label>
+    <form class="row" id="f"><input id="code" type="hidden" value=""><button class="spin" type="submit">Крутить колесо</button></form>
+    <p class="err" id="err"></p>
+    <div class="res" id="res"><div class="rav" id="rav"></div><div>Ты выбираешь костюм для</div><h3 id="name"></h3><div id="pw" style="font-weight:800;margin-bottom:8px"></div><div id="note"></div></div>
+  </div>
+</div></section>
+
+
+
+</div>
+<script>
+{
+const D=[{"g": "Бабай", "s": "22f3cff3bc0b021c", "c": "8231226c42ee5cb29534371e9ccc85f73fc35b1a252f6efd6528edae743a0af2", "e": "f1ce43c083768ff307af"}, {"g": "Эби", "s": "9dd1d21d93821ecd", "c": "b437ad9a8bc80ae80a9915f9c3cb4f286e29043e1a91aad3f4a7c5066348b7ce", "e": "cbf7e88e9ef35cea633d03f9"}, {"g": "Фаниль", "s": "76bb7bebfa08d7c6", "c": "e0cf8c787ad19f42c7ec7c37c55213dff170899aa2361022a9f2f815eeaaef21", "e": "00ba6726ac18"}, {"g": "Милька", "s": "4966be538a1e33ef", "c": "8252d48aea07888331ea8a0c2c468d9188285451fdfa8ed48f1405f4d04e77af", "e": "8a5ca6482b64ac2b86ee"}, {"g": "Фая", "s": "28df5fef44a4f838", "c": "8d660ff4afdbd82824e2be79d5e02a304dba652d0e7102bfa58d5ece8f3e41be", "e": "e86e125b979e"}, {"g": "Рафис", "s": "463952d31d1076ed", "c": "3eb496262ef7c70148a3767a8402b0a46a4a5245fb5ed69b2b8ea28970f92c6e", "e": "4228dc22e3de4e5531bd"}, {"g": "Илида", "s": "7f76e45ca48b2ef7", "c": "b11543d8f1d8369ecd9bd3cc12ec4b3848c223cab933c3486faf0a232bbcae09", "e": "7285941a31dbc5bd5039"}, {"g": "Азалия", "s": "774b26c5510570e6", "c": "88a195e6c4a28c75825070ea39e0584799a1159cc1a73f447bed0e99ff98d0c6", "e": "a9df8b5b533ab950e5b8"}, {"g": "Самат и Салим", "s": "c160e6eec71a51a7", "c": "36d4ee8e602143a523003d2f48b8c82155f49980da042988a713c04262a2c96a", "e": "47a2badef3da53e34ca02b0e"}, {"g": "Тимур", "s": "663fd18559bcec06", "c": "9cd36c13f155df2403a44fa2017d2e46064f6c361786df276da0109d6102062e", "e": "ca4042c9de401edf377e32e1"}];
+const R=["Бабай","Эби","Фаниль","Милька","Самат","Салим","Фая","Рафис","Илида","Азалия"];
+const COL=["#2f6b3a","#1f5aa6","#8a6a2e","#00808a","#3e7c1f","#5b4a8a","#256d5a","#9a7535","#2b5f7a","#4d7a3a"];
+const NK={"Бабай":["Хранитель пульта","Находит пульт с закрытыми глазами"],"Эби":["Генерал варенья","Банок хватит на три зимы вперёд"],"Фая":["Мама-аппетит","Знает, что ты голоден, раньше тебя"],"Рафис":["Раечка","По выходным — Раечка"],"Фаниль":["Большой паук","Гроза районов"],"Милька":["Тётя-ураган","Успевает всё и сразу"],"Азалия":["Далёкая тётя","На связи из любого города"],"Тимур":["Агент на удалёнке","Участвует, даже когда далеко"],"Илида":["Сама себе царица","Рулит семьёй из другой страны"],"Самат":["Брат-торнадо","Разносит комнату за 30 секунд"],"Салим":["Младший торнадо","Обаянием выпрашивает всё"],"Самат и Салим":["Братья-торнадо","Вдвоём непобедимы"]};
+const sub={};
+const JK={"Бабай":"Учти: в костюме обязательно нужен карман для пульта.","Эби":"Учти: та самая бабушка на удалёнке.","Фаниль":"Учти: Большому пауку восемь рукавов не обязательны, но желательны.","Милька":"Учти: когда ругается тётя, молчит даже соседняя деревня.","Самат":"Учти: школьник — значит, критик строгий. Халтура не пройдёт.","Салим":"Учти: звезда детского сада.","Фая":"Учти: самая современная бабушка.","Рафис":"Учти: наряжаешь сразу двоих — Рафиса и Раечку.","Илида":"Учти: она теперь любит пакистанскую культуру.","Азалия":"Учти: самая милая мама года."};
+const grid=document.getElementById('grid'),box=document.getElementById('box'),f=document.getElementById('f'),code=document.getElementById('code'),err=document.getElementById('err'),res=document.getElementById('res'),nm=document.getElementById('name'),note=document.getElementById('note'),reel=document.getElementById('reel'),cap=document.getElementById('cap'),lbl=document.getElementById('lbl');
+let cur=null,busy=false;
+const AV={'Бабай':'babai','Эби':'ebi','Фая':'faya','Рафис':'rafis','Фаниль':'fanil','Милька':'milka','Азалия':'azalia','Тимур':'timur','Самат и Салим':'boys','Самат':'boys','Салим':'boys','Илида':'ilida'};
+const ini=s=>s.split(' и ').map(x=>x[0]).join('+');
+const inv=document.getElementById('invite');for(let k=0;k<18;k++){const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*2.6).toFixed(2)+'s';inv.prepend(s)}
+document.getElementById('openInv').onclick=()=>document.querySelector('.cv').scrollIntoView({behavior:'smooth'});
+const SC=[
+{f:"g6",h:"Совет",s:"директоров",t:"Три дамы. Три вопроса. Одно решение.",fact:["Последствия","Оператор связи разорился на их часовых разговорах."]},
+{f:"boss",h:"Главарь",s:"Инсаф",t:"Собирает семью на каждый свой день рождения в феврале. Уважительных причин не существует.",fact:["Интересный факт","Настоящий день рождения у главаря бывает раз в четыре года. Так что по-честному ему семнадцать."]},
+{f:"g4",h:"Разыскиваются",s:"под Казанью",t:"Последний раз замечены на турбазе. Приметы: татары среднего роста и среднего возраста. Особо опасны за столом.",fact:["При задержании","Накормят чак-чаком."]},
+{f:"circus",h:"Обокрали",s:"цирк",t:"Объявлены в розыск две дамы с похожим смехом. Цирк просит вернуть хотя бы удава."},
+{f:"g3",h:"Сочи",s:"не устоял",t:"Сумасшедшая семейка встретилась в городе-курорте."},
+{f:"magn",h:"Магнолия",s:"навсегда",t:"",fact:["Последствия","После этой фотографии дети на всю жизнь знают, что такое магнолия."]},
+{f:"fish",h:"Улов",s:"года",inl:1,t:"Червяк погиб не зря"},
+{f:"potato",h:"Он не",s:"картошка",t:"Он пытается стать картошкой. Или картошка пытается стать им. Мы так и не поняли.",fact:["Просьба к родственникам","Объясните ему, что он не картошка."]},
+{f:"spider",h:"Гроза",s:"районов",inl:1,t:"",fact:["Среди местных","Его называли Большим пауком."]},
+{f:"pak",h:"Полюбила",s:"Пакистан",t:""},
+{f:"aliv",h:"Море",s:"в шесть месяцев",t:"Родители показали ей море. Она показала им, кто теперь главный."},
+{f:"star",h:"Звезда",s:"детского сада",t:"Самая яркая звезда среди всех детей группы. Автографы — после тихого часа."},
+{f:"g7",h:"Младшее",s:"поколение",t:"На этом Закировы, Муллагалиевы, Фазлыевы и Талиповы не останавливаются.",tbc:"Продолжение следует…"}];
+const story=document.getElementById('story');
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const rev=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');rev.unobserve(x.target)}}),{threshold:.2});
+SC.forEach((d,i)=>{const pg=mk('article','scr pg');const im=mk('div','im');const img=document.createElement('img');img.src='img/'+d.f+'.jpg';img.alt='';img.decoding='async';im.append(img);
+ const bd=mk('div','bd');const no=mk('div','no');no.append(mk('span','','№ '+String(i+1).padStart(2,'0')),mk('span','','Досье'));
+ const h2=mk('h2',d.h.length>9?'long':'',d.h);if(d.inl)h2.classList.add('inl');if(d.h.length>9)h2.style.fontSize=Math.min(9.6,108/d.h.length).toFixed(2)+'cqw';h2.append(mk('i','',d.s));bd.append(no,h2);if(d.t)bd.append(mk('p','',d.t));
+ if(d.fact){const fc=mk('div','fact');fc.append(mk('small','',d.fact[0]),mk('b','',d.fact[1]));bd.append(fc)}
+ if(d.stats){const s=mk('div','stats');d.stats.forEach(([a,b])=>{const c=document.createElement('div');c.append(mk('b','',a),mk('span','',b));s.append(c)});bd.append(s)}
+ if(d.tbc)bd.append(mk('span','tbc',d.tbc));
+ pg.append(im,bd);story.append(pg);rev.observe(pg)});
+const y27=document.getElementById('y27');
+new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){setTimeout(()=>y27.classList.add('on'),400);o.disconnect()}}),{threshold:.5}).observe(y27);
+document.getElementById('openRules').onclick=()=>{const r=document.getElementById('rules');r.hidden=false;r.scrollIntoView({behavior:'smooth'});
+ const steps=[...r.querySelectorAll('.st')];steps.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),600+i*700));setTimeout(()=>r.querySelector('.go').classList.add('on'),600+steps.length*700)};
+document.getElementById('startGame').onclick=()=>{const g=document.getElementById('game');g.hidden=false;g.scrollIntoView({behavior:'smooth'})};
+const GR=[["",["Бабай","Эби"]],["",["Фая","Рафис"]],["",["Фаниль","Милька"]],["",["Азалия","Тимур"]],["Сама себе царица",["Илида"]],["Младшее поколение",["Самат и Салим"]]];
+GR.forEach(([title,names])=>{const g=document.createElement('div');g.className='grp';const pr=document.createElement('div');pr.className='pair';if(title){const h=document.createElement('h4');h.textContent=title;g.append(h)}else g.classList.add('cpl');g.append(pr);
+names.forEach(n=>{const i=D.findIndex(x=>x.g===n);const d=D[i];if(!d)return;
+ const b=document.createElement('button');b.className='p';b.type='button';b.setAttribute('aria-pressed','false');
+ const a=document.createElement('span');a.className='av';a.style.background=COL[i];if(AV[d.g]){const ai=document.createElement('img');ai.src='av/'+AV[d.g]+'.jpg';ai.alt='';a.append(ai)}else a.textContent=ini(d.g);
+ const t=document.createElement('b');t.textContent=d.g;b.append(a,t);
+ if(NK[d.g]){const s=document.createElement('small');s.textContent=NK[d.g][0];b.append(s)}const tg=document.createElement('span');tg.className='tag';tg.textContent='Уже крутил(а)';b.append(tg);b.dataset.g=d.g;
+ b.onclick=()=>{cur=d;grid.querySelectorAll('.p').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+  box.classList.add('on');res.classList.remove('on');err.textContent='';lbl.textContent=d.g+', это ты? Тогда крути!';document.getElementById('who').hidden=true;const w=document.getElementById('wheel');w.hidden=false;fill();w.scrollIntoView({behavior:'smooth'})};
+ pr.append(b)});
+grid.append(g)});
+document.getElementById('boxslot').append(box);
+const DONE=new Set();try{JSON.parse(localStorage.getItem('ss_done_v4')||'[]').forEach(x=>DONE.add(x))}catch(e){}
+let sdb=null;
+const paintDone=()=>{grid.querySelectorAll('.p').forEach(b=>b.classList.toggle('done',DONE.has(b.dataset.g)))};
+const showStat=()=>{document.getElementById('wheel').hidden=true;document.getElementById('who').hidden=true;const s=document.getElementById('stat');s.hidden=false;s.scrollIntoView({behavior:'smooth'})};
+const markDone=g=>{if(DONE.has(g))return;DONE.add(g);try{localStorage.setItem('ss_done_v4',JSON.stringify([...DONE]))}catch(e){}
+};
+document.getElementById('rclose').onclick=()=>{document.getElementById('rmodal').hidden=true;if(cur)markDone(cur.g);paintDone();showStat()};
+document.getElementById('sback').onclick=()=>{document.getElementById('stat').hidden=true;const wh=document.getElementById('who');wh.hidden=false;paintDone();wh.scrollIntoView({behavior:'smooth'})};
+paintDone();
+
+document.getElementById('back').onclick=()=>{if(busy)return;document.getElementById('wheel').hidden=true;const wh=document.getElementById('who');wh.hidden=false;wh.scrollIntoView({behavior:'smooth'})};
+const wrot=document.getElementById('wrot'),WN=R.length,SEG=360/WN;let wangle=0;
+(()=>{const ns='http://www.w3.org/2000/svg';let h='<defs>';R.forEach((n,i)=>{h+='<clipPath id="wc'+i+'"><circle r="24"/></clipPath>'});h+='</defs>';
+ const P=(a,r)=>[Math.sin(a*Math.PI/180)*r,-Math.cos(a*Math.PI/180)*r];
+ R.forEach((n,i)=>{const a0=i*SEG,a1=a0+SEG,[x0,y0]=P(a0,190),[x1,y1]=P(a1,190),c=i%2?'#c9a25e':'#0f3b30',tc=i%2?'#151515':'#f6f1e7',mid=a0+SEG/2;
+  h+='<path d="M0 0 L'+x0.toFixed(1)+' '+y0.toFixed(1)+' A190 190 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+' Z" fill="'+c+'" stroke="#f6f1e7" stroke-width="2"/>';
+  const flip=mid<180;h+='<g transform="rotate('+mid+')"><text x="0" y="-92" text-anchor="middle" dominant-baseline="middle" font-family="Prata,serif" font-size="17" fill="'+tc+'" transform="rotate('+(flip?-90:90)+' 0 -92)">'+n.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>';
+  if(AV[n])h+='<g transform="translate(0 -158) rotate('+(-mid)+')"><circle r="26" fill="#f6f1e7"/><image href="av/'+AV[n]+'.jpg" x="-24" y="-24" width="48" height="48" clip-path="url(#wc'+i+')" preserveAspectRatio="xMidYMid slice"/></g>';
+  h+='</g>'});
+ h+='<circle r="192" fill="none" stroke="#c9a25e" stroke-width="6"/>';wrot.innerHTML=h})();
+const fill=()=>{};
+fill();
+const sha=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+const hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');
+f.addEventListener('submit',async e=>{e.preventDefault();if(!cur||busy)return;
+ const c='';
+ try{
+  if(hex(await sha(c+cur.s+'ok'))!==cur.c){err.textContent='Что-то пошло не так. Обнови страницу.';return}
+  const ks=await sha(c+cur.s+'k'),eb=cur.e.match(/../g).map(h=>parseInt(h,16));
+  const who=new TextDecoder().decode(new Uint8Array(eb.map((x,i)=>x^ks[i])));
+  err.textContent='';busy=true;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const i=R.indexOf(who),jit=(Math.random()-.5)*SEG*.6,target=-(i*SEG+SEG/2)+jit;
+  const base=Math.ceil(wangle/360)*360;wangle=base+360*6+((target%360)+360)%360;
+  wrot.style.transition=reduce?'none':'';wrot.style.transform='rotate('+wangle+'deg)';
+  setTimeout(()=>{busy=false;
+   const rb=document.getElementById('rbig');rb.innerHTML='';if(AV[who]){const im=document.createElement('img');im.src='av/'+AV[who]+'.jpg';im.alt=who;rb.append(im)}else rb.textContent=who[0];
+   document.getElementById('rname').textContent=who;
+   document.getElementById('rnick').textContent=NK[who]?NK[who][0]:'';
+   document.getElementById('rjoke').textContent=JK[who]?(s=>s.charAt(0).toUpperCase()+s.slice(1))(JK[who].replace(/^Учти:\s*/,'')):'';document.getElementById('rnote').textContent=(cur.g==='Самат и Салим'?'Выберите костюм вдвоём — мама с папой помогут.':cur.g==='Тимур'?'Купи костюм и передай его до праздника.':'Купить, заказать или придумать — решать тебе.');
+   const m=document.getElementById('rmodal');m.hidden=false},reduce?50:5400);
+ }catch(x){err.textContent='Не получилось открыть результат. Обнови страницу и попробуй ещё раз.';busy=false}
+});
+}
+</script>
+</body>
+</html>
