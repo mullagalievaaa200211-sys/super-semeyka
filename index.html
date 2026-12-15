@@ -18,7 +18,7 @@
 @font-face{font-family:Manrope;src:url(fonts/manrope-cyrillic-700-normal.woff2) format("woff2");font-weight:700 800;unicode-range:U+0400-04FF;font-display:swap}
 @font-face{font-family:Manrope;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2");font-weight:700 800;font-display:swap}
 /* VOICE: тёплый семейный праздник, немного озорства
-   IDEA: новогодний барабан лотереи — тянешь билет и узнаёшь, кого наряжаешь
+   IDEA: новогодний барабан лотереи — тянешь билет и узнаёшь, кому даришь
    PICTURE: большой барабан с окошком, в котором крутятся имена
    COLOUR and TYPE: клюквенный фон, снежно-белые карточки, мандариновый акцент; Prata,serif + Manrope
    LAYOUT: заголовок, барабан, сетка «кто ты», правила */
@@ -178,17 +178,17 @@ button{font:inherit;cursor:pointer}
   <section class="scr y27" id="y27">
     <div class="k">Все проверены. Все допущены</div>
     <div class="yr" aria-label="2027"><span>202</span><span class="last"><em>6<br>7</em></span></div>
-    <p>На носу <i>двадцать седьмой</i>. Говорят, год будет непростой. Встречать его в обычной одежде — неуважение.</p>
+    <p>На носу <i>двадцать седьмой</i>. Говорят, год будет непростой. Встречать его без подарков — неуважение.</p>
     <button class="big" id="openRules" type="button">Получить задание</button>
   </section>
   <section class="scr rules" id="rules" hidden>
     <h2>Правила<i>игры</i></h2>
     <div class="st"><div class="n">1</div><div><b>Тянем жребий</b><p>Нажимаешь на себя, крутишь колесо — и узнаёшь, кто из семейки достался тебе.</p></div></div>
-    <div class="st"><div class="n">2</div><div><b>Выбираем костюм</b><p>Придумываешь, в каком образе он встретит Новый год. Костюм можно купить, заказать, взять напрокат или сшить — главное, чтобы был.</p></div></div>
-    <div class="st"><div class="n">3</div><div><b>Самат и Салим — команда</b><p>Мальчишки тянут вместе и делают один костюм на двоих. Родители помогают, но идеи — мальчишек.</p></div></div>
-    <div class="st"><div class="n">4</div><div><b>Тимур дарит издалека</b><p>Его не будет за столом, но жребий он тянет со всеми и отправляет костюм своему человеку заранее.</p></div></div>
-    <div class="st"><div class="n">5</div><div><b>Аливка — вне конкурса</b><p>Её костюм не обсуждается. Он заранее лучший.</p></div></div>
-    <div class="st"><div class="n">6</div><div><b>Секрет до праздника</b><p>Никому не рассказывай, кто тебе выпал. Вручаем в новогоднюю ночь.</p></div></div>
+    <div class="st"><div class="n">2</div><div><b>Ты — тайный Санта</b><p>Придумываешь, чем порадовать своего человека. Купить, заказать или сделать своими руками — решать тебе.</p></div></div>
+    <div class="st"><div class="n">3</div><div><b>Самат и Салим — команда</b><p>Тянут вместе и дарят один подарок на двоих, родители помогают. А ещё они присылают в Макс свои хотелки — QR-коды или ссылки на подарки мечты.</p></div></div>
+    <div class="st"><div class="n">4</div><div><b>Тимур дарит издалека</b><p>Тянет жребий со всеми, подарок привезёт Азалия.</p></div></div>
+    <div class="st"><div class="n">5</div><div><b>Аливке и Тимуру — общие подарки</b><p>Их в колесе нет: каждому из них вся семья дарит общий подарок.</p></div></div>
+    <div class="st"><div class="n">6</div><div><b>Секрет до праздника</b><p>Никому не рассказывай, кому даришь. Вручаем в новогоднюю ночь.</p></div></div>
     <div class="go"><button class="big" id="startGame" type="button">Всё ясно — к жребию</button></div>
   </section>
 </div>
@@ -231,7 +231,7 @@ button{font:inherit;cursor:pointer}
 </style>
 <header class="band" id="wheel" hidden><div class="wrap wh">
   <h1>Колесо фортуны</h1>
-  <p id="wtxt">Крути — и колесо решит, кого ты наряжаешь в новогоднюю ночь.</p>
+  <p id="wtxt">Крути — и колесо решит, кому ты даришь подарок.</p>
   <div class="wheelbox" aria-live="polite">
     <div class="ptr"></div>
     <svg id="wsvg" viewBox="-200 -200 400 400"><g id="wrot"></g><circle r="26" fill="#0a2a22" stroke="#c9a25e" stroke-width="4"/><text y="7" text-anchor="middle" font-family="GV,cursive" font-size="22" fill="#c9a25e">S</text></svg>
@@ -240,7 +240,7 @@ button{font:inherit;cursor:pointer}
 </div></header>
 <div class="rmodal" id="rmodal" hidden><div class="rcard">
   <div class="rbig" id="rbig"></div>
-  <div class="rk">Ты выбираешь костюм для</div>
+  <div class="rk">Ты — тайный Санта для</div>
   <div class="rname" id="rname"></div>
   <div class="rnick" id="rnick"></div>
   <p class="rjoke" id="rjoke"></p>
@@ -274,6 +274,7 @@ button{font:inherit;cursor:pointer}
 .stat .wrap{width:100%;margin:0 auto}
 .ingame{font:400 clamp(44px,13vw,72px)/1 Prata,serif!important;text-transform:uppercase;letter-spacing:.02em;margin:10px 0 0!important}
 .kidsnote{text-wrap:balance;margin:34px auto 0;max-width:24em;font:500 14px/1.5 Manrope,sans-serif;color:#b9c9c3;border-top:1px solid rgba(201,162,94,.35);padding-top:16px}
+.kidwl{margin:26px auto 0;max-width:24em;font:500 16px/1.5 Manrope,sans-serif;color:#f6f1e7;background:rgba(201,162,94,.15);border:1px solid rgba(201,162,94,.5);border-radius:16px;padding:14px 16px;text-wrap:balance}
 .shush{font:400 34px/1.1 GV,cursive;color:#c9a25e;margin:18px 0 0}.stat .wrap{max-width:620px}
 .sk{font:700 12px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a25e}
 .stat h2{margin:8px 0 0;font-size:clamp(32px,8vw,46px)}
@@ -290,6 +291,13 @@ button{font:inherit;cursor:pointer}
 .sfoot{margin:22px 0 4px;color:#d9e3df;font-size:16px}
 .p .tag{display:none;font:700 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#0f3b30;background:#c9a25e;border-radius:99px;padding:3px 9px}
 .p.done .tag{display:inline-block}.p.done .av{filter:grayscale(.6)}
+.mess{grid-column:1/-1}.messin{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 14px;padding:10px 4px 20px}
+.messin>*{flex:0 1 170px;min-width:140px}
+.messin .star{margin:0;flex-direction:column;border-radius:20px;padding:16px 12px;transform:rotate(var(--rot,3deg));box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.messin .star>div{flex:none}.messin .star b{font-size:20px}.messin .star p{font-size:13px;line-height:1.4}
+.messin .p{transform:rotate(var(--rot)) translateY(var(--dy));box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.messin .p:hover{transform:rotate(0) translateY(-4px) scale(1.03)}
+.messin .p[aria-pressed=true]{transform:rotate(0) scale(1.05)}
 .steps{margin:12px 0 0;font-size:17px;line-height:1.6;color:#d9e3df}
 .back{background:none;border:0;color:#6b7a75;font:600 14px Manrope,sans-serif;padding:0 0 12px;min-height:40px;cursor:pointer}
 #boxslot .box{margin-top:18px}
@@ -309,19 +317,20 @@ button{font:inherit;cursor:pointer}
   <h2 class="ingame">Ты в игре</h2>
   <p class="scount">Теперь напиши в Максе, что ты в игре.</p>
   <p class="shush">Кто тебе попался — ни слова.</p>
+  <p class="kidwl" id="kidwl" hidden>И ещё: пришлите в Макс свои хотелки — QR-коды или ссылки на подарки мечты.</p>
   <button class="back2" type="button" id="sback">Вернуться к семейке</button>
 </div></section>
 <section class="band who" id="who"><div class="wrap">
   <h2>Кто ты из семейки?</h2>
-  <p class="steps">Нажми на себя — и колесо фортуны решит, кого ты наряжаешь.</p>
+  <p class="steps">Нажми на себя — и колесо фортуны решит, кому ты тайный Санта.</p>
   <div class="grid" id="grid"></div>
-  <div class="star"><span class="av"><img src="av/aliv.jpg" alt=""></span><div><b>Аливка — вне конкурса</b><p>Главная звезда праздника. Наряжается сама, и её костюм не обсуждается: он всегда лучший.</p></div></div>
+  <div class="star"><span class="av"><img src="av/aliv.jpg" alt=""></span><div><b>Аливка</b><p>Вне жеребьёвки. Ей — общий подарок от всех.</p></div></div>
   <div class="box" id="box">
     <button type="button" class="back" id="back">← Это не я, выбрать заново</button>
     <label id="lbl">Готов(а)?</label>
     <form class="row" id="f"><input id="code" type="hidden" value=""><button class="spin" type="submit">Крутить колесо</button></form>
     <p class="err" id="err"></p>
-    <div class="res" id="res"><div class="rav" id="rav"></div><div>Ты выбираешь костюм для</div><h3 id="name"></h3><div id="pw" style="font-weight:800;margin-bottom:8px"></div><div id="note"></div></div>
+    <div class="res" id="res"><div class="rav" id="rav"></div><div>Ты — тайный Санта для</div><h3 id="name"></h3><div id="pw" style="font-weight:800;margin-bottom:8px"></div><div id="note"></div></div>
   </div>
 </div></section>
 
@@ -330,15 +339,15 @@ button{font:inherit;cursor:pointer}
 </div>
 <script>
 {
-const D=[{"g": "Бабай", "s": "32015c7ba8c46889", "c": "b63bf8d12285ed6241c02f4bfd4f53e0fd87f0680f037e7537cd9227707ab199", "e": "fca5e2cb73e198b6c83f03ed"}, {"g": "Эби", "s": "d92daae3f59983e3", "c": "7ff131b11a2252e40bab698ebb7a0bace883475a368602edea445e2deca2f722", "e": "845d59ff4a61f4ba866a3ae2"}, {"g": "Фаниль", "s": "68811b3dc5cc6bcc", "c": "1c45e2e4a1254316412ee8b2f80b79190bd79b9965b10140da87642be3ce7b34", "e": "4d419100a1a4"}, {"g": "Милька", "s": "cf92d9ddfb4df280", "c": "6f510de3200611f88f2c4cbd7dd420b6b050d3f856720117ae0801b04cc46250", "e": "5ff98c45cab0"}, {"g": "Фая", "s": "ee7d1ee51ac5edd0", "c": "f6b047231cfb371ae6a5ff98194c58b72d892f8f75337bc2076ec26b23a0d871", "e": "7ae44b99bd2721ccc21d"}, {"g": "Рафис", "s": "41f495711f507837", "c": "3eb9a71fa9457e5a2b73e1df6417964803f2c2815b9442d275eba976d17ee018", "e": "6ceac022bf40d1c0e3ca"}, {"g": "Илида", "s": "7fd1f0fce64ea032", "c": "354eef2cca790801a159ac5dcd61404d96802b7dfe70827c87f80974efd1852b", "e": "2eebb2194c9e7f39fa09"}, {"g": "Азалия", "s": "723f38a2ccc51d79", "c": "67705d759aba160b7d6cca99beff0f905a9a5f2dbf6d38a78ec9dc5a7d1ad22f", "e": "9d10e48c7591074aa023fc46"}, {"g": "Самат и Салим", "s": "0e49d90a4141433c", "c": "b1a5bc93c1d6b87b65d6aaef22b4af8690caa49d185d1cb2747c41749b744e49", "e": "5c0093ce7b7b05ebe86e"}, {"g": "Тимур", "s": "2535a958639e9f94", "c": "2a7815c87716e00fc2521cffc275c20b34e3a17f0028e64acffde535e463efb6", "e": "28ef5e3ead51b9f75e42"}];
+const D=[{"g": "Бабай", "s": "2ba388b8101b7a97", "c": "f8ac9cef7dde828afa81200e92e22b99cb42c88bf5b1033563352c8441fea060", "e": "3b0a36ab2acda902a7a3f279"}, {"g": "Эби", "s": "eecd0ff15b0a074d", "c": "00bd6683fe156e4facc696fd563317935c1a89d31557883003fb2e32a925fa90", "e": "ffb4906d5a063f747e25aa70"}, {"g": "Фаниль", "s": "bfda9f231b770680", "c": "7c4a2e7368048c8d3932952c77d327e1634c29604a982979e111286f7b524406", "e": "c73bc8de27ad"}, {"g": "Милька", "s": "ccb68b16af6128bf", "c": "e5d85db3d9b9520e0bfed97a7d8fc42e2cdf21d64685660559428ddcf1490d5c", "e": "430ba77eb46f38caf3ea"}, {"g": "Фая", "s": "b368ebd934849bca", "c": "5ec9d509640be2711bc05207afff6afc29b5358775991dacd568858a6e2e0f3d", "e": "a611a2dc29c8"}, {"g": "Рафис", "s": "3eebdcd724b7d50f", "c": "f918b9e716bac65b0e30cb567e9dec56a0964b530b4cff1e910f0ff7d4d0e6fe", "e": "8861121cbf179d5a2b7b"}, {"g": "Илида", "s": "ec4badba6d392ab5", "c": "3d668986e32d5daaaa30bc101a51e81704aa78020501d9e0f84e4731a7302c9a", "e": "55141f7c2bfaa760eaca"}, {"g": "Азалия", "s": "d7b993a1b707cc8e", "c": "248e77a2654e602f06cc1de920152537f577e252a89dfd4eee21721c181a4dce", "e": "72cd7f0cac38a8521a37abf4"}, {"g": "Самат и Салим", "s": "3ff7be1e04f2055f", "c": "98e5705bb20e9f87f65c01da4ae7ad8a8ca3eb9659ccb0e69aa72a8618a662dc", "e": "c5e2ec1368b1cc01b81b"}, {"g": "Тимур", "s": "230c1bf42617f8c6", "c": "cd71becc50eb4db26226c127fe952270ce86c5b53dfa955236e2b1e9ea981336", "e": "42cda6edf018885517b0"}];
 const R=["Бабай","Эби","Фаниль","Милька","Самат","Салим","Фая","Рафис","Илида","Азалия"];
 const COL=["#2f6b3a","#1f5aa6","#8a6a2e","#00808a","#3e7c1f","#5b4a8a","#256d5a","#9a7535","#2b5f7a","#4d7a3a"];
-const NK={"Бабай":["Хранитель пульта","Находит пульт с закрытыми глазами"],"Эби":["Генерал варенья","Банок хватит на три зимы вперёд"],"Фая":["Мама-аппетит","Знает, что ты голоден, раньше тебя"],"Рафис":["Раечка","По выходным — Раечка"],"Фаниль":["Большой паук","Гроза районов"],"Милька":["Тётя-ураган","Успевает всё и сразу"],"Азалия":["Далёкая тётя","На связи из любого города"],"Тимур":["Агент на удалёнке","Участвует, даже когда далеко"],"Илида":["Сама себе царица","Рулит семьёй из другой страны"],"Самат":["Брат-торнадо","Разносит комнату за 30 секунд"],"Салим":["Младший торнадо","Обаянием выпрашивает всё"],"Самат и Салим":["Братья-торнадо","Вдвоём непобедимы"]};
+const NK={"Бабай":["Хранитель пульта","Находит пульт с закрытыми глазами"],"Эби":["Генерал супа","Банок хватит на три зимы вперёд"],"Фая":["Мама-аппетит","Знает, что ты голоден, раньше тебя"],"Рафис":["Раечка","По выходным — Раечка"],"Фаниль":["Большой паук","Гроза районов"],"Милька":["Тётя-ураган","Успевает всё и сразу"],"Азалия":["Далёкая тётя","На связи из любого города"],"Тимур":["Агент на удалёнке","Участвует, даже когда далеко"],"Илида":["Сама себе царица","Рулит семьёй из другой страны"],"Самат":["Брат-торнадо","Разносит комнату за 30 секунд"],"Салим":["Младший торнадо","Обаянием выпрашивает всё"],"Самат и Салим":["Братья-торнадо","Вдвоём непобедимы"]};
 const sub={};
-const JK={"Бабай":"Учти: в костюме обязательно нужен карман для пульта.","Эби":"Учти: та самая бабушка на удалёнке.","Фаниль":"Учти: Большому пауку восемь рукавов не обязательны, но желательны.","Милька":"Учти: когда ругается тётя, молчит даже соседняя деревня.","Самат":"Учти: школьник — значит, критик строгий. Халтура не пройдёт.","Салим":"Учти: звезда детского сада.","Фая":"Учти: самая современная бабушка.","Рафис":"Учти: наряжаешь сразу двоих — Рафиса и Раечку.","Илида":"Учти: она теперь любит пакистанскую культуру.","Азалия":"Учти: самая милая мама года."};
+const JK={"Бабай":"Учти: подарок не должен теряться так же легко, как пульт.","Эби":"Учти: та самая бабушка на удалёнке.","Фаниль":"Учти: Большой паук ценит подарки с размахом.","Милька":"Учти: когда ругается тётя, молчит даже соседняя деревня.","Самат":"Учти: школьник — значит, критик строгий. Загляни в его хотелки в Максе.","Салим":"Учти: звезда детского сада. Загляни в его хотелки в Максе.","Фая":"Учти: самая современная бабушка.","Рафис":"Учти: даришь сразу двоим — Рафису и Раечке.","Илида":"Учти: она теперь любит пакистанскую культуру.","Тимур":"Учти: Тимура не будет за столом — подарок ему передадим через Азалию.","Азалия":"Учти: самая милая мама года."};
 const grid=document.getElementById('grid'),box=document.getElementById('box'),f=document.getElementById('f'),code=document.getElementById('code'),err=document.getElementById('err'),res=document.getElementById('res'),nm=document.getElementById('name'),note=document.getElementById('note'),reel=document.getElementById('reel'),cap=document.getElementById('cap'),lbl=document.getElementById('lbl');
 let cur=null,busy=false;
-const AV={'Бабай':'babai','Эби':'ebi','Фая':'faya','Рафис':'rafis','Фаниль':'fanil','Милька':'milka','Азалия':'azalia','Тимур':'timur','Самат и Салим':'boys','Самат':'boys','Салим':'boys','Илида':'ilida'};
+const AV={'Бабай':'babai','Эби':'ebi','Фая':'faya','Рафис':'rafis','Фаниль':'fanil','Милька':'milka','Азалия':'azalia','Тимур':'timur','Самат и Салим':'boys','Самат':'boys','Салим':'boys','Илида':'ilida','Илида (второй жребий)':'ilida'};
 const ini=s=>s.split(' и ').map(x=>x[0]).join('+');
 const inv=document.getElementById('invite');for(let k=0;k<18;k++){const s=document.createElement('i');s.className='spark';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*2.6).toFixed(2)+'s';inv.prepend(s)}
 document.getElementById('openInv').onclick=()=>document.querySelector('.cv').scrollIntoView({behavior:'smooth'});
@@ -371,24 +380,25 @@ new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){setTimeout(
 document.getElementById('openRules').onclick=()=>{const r=document.getElementById('rules');r.hidden=false;r.scrollIntoView({behavior:'smooth'});
  const steps=[...r.querySelectorAll('.st')];steps.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),600+i*700));setTimeout(()=>r.querySelector('.go').classList.add('on'),600+steps.length*700)};
 document.getElementById('startGame').onclick=()=>{const g=document.getElementById('game');g.hidden=false;g.scrollIntoView({behavior:'smooth'})};
-const GR=[["",["Бабай","Эби"]],["",["Фая","Рафис"]],["",["Фаниль","Милька"]],["",["Азалия","Тимур"]],["Сама себе царица",["Илида"]],["Младшее поколение",["Самат и Салим"]]];
-GR.forEach(([title,names])=>{const g=document.createElement('div');g.className='grp';const pr=document.createElement('div');pr.className='pair';if(title){const h=document.createElement('h4');h.textContent=title;g.append(h)}else g.classList.add('cpl');g.append(pr);
+const GR=[[null,(()=>{const a=D.map(x=>x.g);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})()]];
+GR.forEach(([title,names])=>{const g=document.createElement('div');g.className='grp';const pr=document.createElement('div');pr.className='pair';if(title===null){g.className='mess';pr.className='messin'}else if(title){const h=document.createElement('h4');h.textContent=title;g.append(h)}else g.classList.add('cpl');g.append(pr);
 names.forEach(n=>{const i=D.findIndex(x=>x.g===n);const d=D[i];if(!d)return;
  const b=document.createElement('button');b.className='p';b.type='button';b.setAttribute('aria-pressed','false');
  const a=document.createElement('span');a.className='av';a.style.background=COL[i];if(AV[d.g]){const ai=document.createElement('img');ai.src='av/'+AV[d.g]+'.jpg';ai.alt='';a.append(ai)}else a.textContent=ini(d.g);
- const t=document.createElement('b');t.textContent=d.g;b.append(a,t);
- if(NK[d.g]){const s=document.createElement('small');s.textContent=NK[d.g][0];b.append(s)}const tg=document.createElement('span');tg.className='tag';tg.textContent='Уже крутил(а)';b.append(tg);b.dataset.g=d.g;
+ const t=document.createElement('b');t.textContent=d.g==='Илида (второй жребий)'?'Илида ×2':d.g;b.append(a,t);
+ if(NK[d.g]){const s=document.createElement('small');s.textContent=NK[d.g][0];b.append(s)}const tg=document.createElement('span');tg.className='tag';tg.textContent='Уже крутил(а)';b.append(tg);b.dataset.g=d.g;b.style.setProperty('--rot',(Math.random()*10-5).toFixed(1)+'deg');b.style.setProperty('--dy',(Math.random()*18-6).toFixed(0)+'px');
  b.onclick=()=>{cur=d;grid.querySelectorAll('.p').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
   box.classList.add('on');res.classList.remove('on');err.textContent='';lbl.textContent=d.g+', это ты? Тогда крути!';document.getElementById('who').hidden=true;const w=document.getElementById('wheel');w.hidden=false;fill();w.scrollIntoView({behavior:'smooth'})};
  pr.append(b)});
 grid.append(g)});
 document.getElementById('boxslot').append(box);
+{const st=document.querySelector('.star'),mi=document.querySelector('.messin');if(st&&mi){st.style.setProperty('--rot',(Math.random()*8-4).toFixed(1)+'deg');mi.append(st)}}
 try{if(location.hash==='#reset'){Object.keys(localStorage).filter(k=>k.startsWith('ss_done')).forEach(k=>localStorage.removeItem(k))}}catch(e){}
-const DONE=new Set();try{JSON.parse(localStorage.getItem('ss_done_v5')||'[]').forEach(x=>DONE.add(x))}catch(e){}
+const DONE=new Set();try{JSON.parse(localStorage.getItem('ss_done_v9')||'[]').forEach(x=>DONE.add(x))}catch(e){}
 let sdb=null;
 const paintDone=()=>{grid.querySelectorAll('.p').forEach(b=>b.classList.toggle('done',DONE.has(b.dataset.g)))};
-const showStat=()=>{document.getElementById('wheel').hidden=true;document.getElementById('who').hidden=true;const s=document.getElementById('stat');s.hidden=false;s.scrollIntoView({behavior:'smooth'})};
-const markDone=g=>{if(DONE.has(g))return;DONE.add(g);try{localStorage.setItem('ss_done_v5',JSON.stringify([...DONE]))}catch(e){}
+const showStat=()=>{document.getElementById('kidwl').hidden=!(cur&&cur.g==='Самат и Салим');document.getElementById('wheel').hidden=true;document.getElementById('who').hidden=true;const s=document.getElementById('stat');s.hidden=false;s.scrollIntoView({behavior:'smooth'})};
+const markDone=g=>{if(DONE.has(g))return;DONE.add(g);try{localStorage.setItem('ss_done_v9',JSON.stringify([...DONE]))}catch(e){}
 };
 document.getElementById('rclose').onclick=()=>{document.getElementById('rmodal').hidden=true;if(cur)markDone(cur.g);paintDone();showStat()};
 document.getElementById('sback').onclick=()=>{document.getElementById('stat').hidden=true;const wh=document.getElementById('who');wh.hidden=false;paintDone();wh.scrollIntoView({behavior:'smooth'})};
@@ -423,7 +433,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(!cur||busy)return;
    const rb=document.getElementById('rbig');rb.innerHTML='';if(AV[who]){const im=document.createElement('img');im.src='av/'+AV[who]+'.jpg';im.alt=who;rb.append(im)}else rb.textContent=who[0];
    document.getElementById('rname').textContent=who;
    document.getElementById('rnick').textContent=NK[who]?NK[who][0]:'';
-   document.getElementById('rjoke').textContent=JK[who]?(s=>s.charAt(0).toUpperCase()+s.slice(1))(JK[who].replace(/^Учти:\s*/,'')):'';document.getElementById('rnote').textContent=(cur.g==='Самат и Салим'?'Выберите костюм вдвоём — мама с папой помогут.':cur.g==='Тимур'?'Купи костюм и передай его до праздника.':'Купить, заказать или придумать — решать тебе.');
+   document.getElementById('rjoke').textContent=JK[who]?(s=>s.charAt(0).toUpperCase()+s.slice(1))(JK[who].replace(/^Учти:\s*/,'')):'';document.getElementById('rnote').textContent=(cur.g==='Самат и Салим'?'Выберите подарок вдвоём — мама с папой помогут.':cur.g==='Тимур'?'Передай подарок Азалии — она привезёт его на праздник.':'Купить, заказать или сделать своими руками — решать тебе.')+((who==='Самат'||who==='Салим')?' Свои хотелки мальчишки пришлют в Макс — загляни туда.':'');
    const m=document.getElementById('rmodal');m.hidden=false},reduce?50:5400);
  }catch(x){err.textContent='Не получилось открыть результат. Обнови страницу и попробуй ещё раз.';busy=false}
 });
