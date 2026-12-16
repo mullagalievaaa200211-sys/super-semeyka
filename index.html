@@ -185,10 +185,11 @@ button{font:inherit;cursor:pointer}
     <h2>Правила<i>игры</i></h2>
     <div class="st"><div class="n">1</div><div><b>Тянем жребий</b><p>Нажимаешь на себя, крутишь колесо — и узнаёшь, кто из семейки достался тебе.</p></div></div>
     <div class="st"><div class="n">2</div><div><b>Ты — тайный Санта</b><p>Придумываешь, чем порадовать своего человека. Купить, заказать или сделать своими руками — решать тебе.</p></div></div>
-    <div class="st"><div class="n">3</div><div><b>Самат и Салим — команда</b><p>Тянут вместе и дарят один подарок на двоих, родители помогают. А ещё они присылают в Макс свои хотелки — QR-коды или ссылки на подарки мечты.</p></div></div>
-    <div class="st"><div class="n">4</div><div><b>Тимур дарит издалека</b><p>Тянет жребий со всеми, подарок привезёт Азалия.</p></div></div>
-    <div class="st"><div class="n">5</div><div><b>Аливке и Тимуру — общие подарки</b><p>Их в колесе нет: каждому из них вся семья дарит общий подарок.</p></div></div>
-    <div class="st"><div class="n">6</div><div><b>Секрет до праздника</b><p>Никому не рассказывай, кому даришь. Вручаем в новогоднюю ночь.</p></div></div>
+    <div class="st"><div class="n">3</div><div><b>Подарок — на 2000 ₽</b><p>А чтобы Санта не гадал, после колеса каждый пишет свою хотелку прямо здесь, на сайте — ссылку на подарок мечты или пару слов. Её увидит только твой Санта.</p></div></div>
+    <div class="st"><div class="n">4</div><div><b>Самат и Салим — команда</b><p>Тянут вместе и дарят один подарок на двоих, родители помогают.</p></div></div>
+    <div class="st"><div class="n">5</div><div><b>Тимур дарит издалека</b><p>Тянет жребий со всеми, подарок привезёт Азалия.</p></div></div>
+    <div class="st"><div class="n">6</div><div><b>Аливке и Тимуру — общие подарки</b><p>Их в колесе нет: каждому из них вся семья дарит общий подарок.</p></div></div>
+    <div class="st"><div class="n">7</div><div><b>Секрет до праздника</b><p>Никому не рассказывай, кому даришь. Вручаем в новогоднюю ночь.</p></div></div>
     <div class="go"><button class="big" id="startGame" type="button">Всё ясно — к жребию</button></div>
   </section>
 </div>
@@ -245,6 +246,8 @@ button{font:inherit;cursor:pointer}
   <div class="rnick" id="rnick"></div>
   <p class="rjoke" id="rjoke"></p>
   <p class="rnote" id="rnote"></p>
+  <div class="rwish" id="rwish" hidden><div class="rwk">Хотелки</div><div id="rwl"></div></div>
+  <div class="rwish" id="rwisht" hidden><div class="rwk">Хотелки Тимура · общий подарок</div><div id="rwlt"></div></div>
   <button class="spin" type="button" id="rclose">Понятно, молчу</button>
 </div></div>
 
@@ -274,6 +277,15 @@ button{font:inherit;cursor:pointer}
 .stat .wrap{width:100%;margin:0 auto}
 .ingame{font:400 clamp(44px,13vw,72px)/1 Prata,serif!important;text-transform:uppercase;letter-spacing:.02em;margin:10px 0 0!important}
 .kidsnote{text-wrap:balance;margin:34px auto 0;max-width:24em;font:500 14px/1.5 Manrope,sans-serif;color:#b9c9c3;border-top:1px solid rgba(201,162,94,.35);padding-top:16px}
+.wform{margin:26px auto 0;max-width:26em;text-align:left;background:rgba(201,162,94,.12);border:1px solid rgba(201,162,94,.5);border-radius:18px;padding:16px}
+.wfk,.rwk{font:700 12px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a25e}
+.wfp{font:500 15px/1.5 Manrope,sans-serif;color:#d9e3df;margin:6px 0 12px}
+.wform label{display:block;font:700 14px Manrope,sans-serif;color:#f6f1e7;margin:8px 0 6px}
+.wform textarea{width:100%;box-sizing:border-box;min-height:84px;font:16px/1.4 Manrope,sans-serif;padding:12px;border-radius:12px;border:0;background:#f6f1e7;color:#151515;resize:vertical}
+.wform .spin{margin-top:12px;width:100%}
+.wmsg{font:600 15px/1.4 Manrope,sans-serif;color:#e6c98f;margin:10px 0 0;min-height:1.4em}
+.rwish{text-align:left;margin:12px 0 6px;background:#f3ead8;border-radius:14px;padding:12px 14px}
+#rwl{font:500 15px/1.5 Manrope,sans-serif;color:#222;margin-top:4px;overflow-wrap:anywhere}#rwl p{margin:4px 0}#rwl a{color:#0f3b30;font-weight:700}
 .kidwl{margin:26px auto 0;max-width:24em;font:500 16px/1.5 Manrope,sans-serif;color:#f6f1e7;background:rgba(201,162,94,.15);border:1px solid rgba(201,162,94,.5);border-radius:16px;padding:14px 16px;text-wrap:balance}
 .shush{font:400 34px/1.1 GV,cursive;color:#c9a25e;margin:18px 0 0}.stat .wrap{max-width:620px}
 .sk{font:700 12px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a25e}
@@ -298,6 +310,7 @@ button{font:inherit;cursor:pointer}
 .messin .p{transform:rotate(var(--rot)) translateY(var(--dy));box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .messin .p:hover{transform:rotate(0) translateY(-4px) scale(1.03)}
 .messin .p[aria-pressed=true]{transform:rotate(0) scale(1.05)}
+.steps.again{font-size:15px;color:#e6c98f}
 .steps{margin:12px 0 0;font-size:17px;line-height:1.6;color:#d9e3df}
 .back{background:none;border:0;color:#6b7a75;font:600 14px Manrope,sans-serif;padding:0 0 12px;min-height:40px;cursor:pointer}
 #boxslot .box{margin-top:18px}
@@ -317,12 +330,19 @@ button{font:inherit;cursor:pointer}
   <h2 class="ingame">Ты в игре</h2>
   <p class="scount">Теперь напиши в Максе, что ты в игре.</p>
   <p class="shush">Кто тебе попался — ни слова.</p>
-  <p class="kidwl" id="kidwl" hidden>И ещё: пришлите в Макс свои хотелки — QR-коды или ссылки на подарки мечты.</p>
+  <form class="wform" id="wform" hidden>
+    <div class="wfk">Твоя хотелка</div>
+    <p class="wfp" id="wfp">Что бы ты хотел(а) получить? Вставь ссылку на подарок или напиши пару слов. Увидит только твой Санта.</p>
+    <div id="wfields"></div>
+    <button class="spin" type="submit" id="wsend">Отправить Санте</button>
+    <p class="wmsg" id="wmsg" aria-live="polite"></p>
+  </form>
   <button class="back2" type="button" id="sback">Вернуться к семейке</button>
 </div></section>
 <section class="band who" id="who"><div class="wrap">
   <h2>Кто ты из семейки?</h2>
   <p class="steps">Нажми на себя — и колесо фортуны решит, кому ты тайный Санта.</p>
+  <p class="steps again">Уже крутил(а)? Нажми на себя ещё раз — колесо покажет того же человека и его хотелки, а потом допишешь свою.</p>
   <div class="grid" id="grid"></div>
   <div class="star"><span class="av"><img src="av/aliv.jpg" alt=""></span><div><b>Аливка</b><p>Вне жеребьёвки. Ей — общий подарок от всех.</p></div></div>
   <div class="box" id="box">
@@ -344,7 +364,7 @@ const R=["Бабай","Эби","Фаниль","Милька","Самат","Са�
 const COL=["#2f6b3a","#1f5aa6","#8a6a2e","#00808a","#3e7c1f","#5b4a8a","#256d5a","#9a7535","#2b5f7a","#4d7a3a"];
 const NK={"Бабай":["Хранитель пульта","Находит пульт с закрытыми глазами"],"Эби":["Генерал супа","Банок хватит на три зимы вперёд"],"Фая":["Мама-аппетит","Знает, что ты голоден, раньше тебя"],"Рафис":["Раечка","По выходным — Раечка"],"Фаниль":["Большой паук","Гроза районов"],"Милька":["Тётя-ураган","Успевает всё и сразу"],"Азалия":["Далёкая тётя","На связи из любого города"],"Тимур":["Агент на удалёнке","Участвует, даже когда далеко"],"Илида":["Сама себе царица","Рулит семьёй из другой страны"],"Самат":["Брат-торнадо","Разносит комнату за 30 секунд"],"Салим":["Младший торнадо","Обаянием выпрашивает всё"],"Самат и Салим":["Братья-торнадо","Вдвоём непобедимы"]};
 const sub={};
-const JK={"Бабай":"Учти: подарок не должен теряться так же легко, как пульт.","Эби":"Учти: та самая бабушка на удалёнке.","Фаниль":"Учти: Большой паук ценит подарки с размахом.","Милька":"Учти: когда ругается тётя, молчит даже соседняя деревня.","Самат":"Учти: школьник — значит, критик строгий. Загляни в его хотелки в Максе.","Салим":"Учти: звезда детского сада. Загляни в его хотелки в Максе.","Фая":"Учти: самая современная бабушка.","Рафис":"Учти: даришь сразу двоим — Рафису и Раечке.","Илида":"Учти: она теперь любит пакистанскую культуру.","Тимур":"Учти: Тимура не будет за столом — подарок ему передадим через Азалию.","Азалия":"Учти: самая милая мама года."};
+const JK={"Бабай":"Учти: подарок не должен теряться так же легко, как пульт.","Эби":"Учти: та самая бабушка на удалёнке.","Фаниль":"Учти: Большой паук ценит подарки с размахом.","Милька":"Учти: когда ругается тётя, молчит даже соседняя деревня.","Самат":"Учти: школьник — значит, критик строгий.","Салим":"Учти: звезда детского сада.","Фая":"Учти: самая современная бабушка.","Рафис":"Учти: даришь сразу двоим — Рафису и Раечке.","Илида":"Учти: она теперь любит пакистанскую культуру.","Тимур":"Учти: Тимура не будет за столом — подарок ему передадим через Азалию.","Азалия":"Учти: самая милая мама года."};
 const grid=document.getElementById('grid'),box=document.getElementById('box'),f=document.getElementById('f'),code=document.getElementById('code'),err=document.getElementById('err'),res=document.getElementById('res'),nm=document.getElementById('name'),note=document.getElementById('note'),reel=document.getElementById('reel'),cap=document.getElementById('cap'),lbl=document.getElementById('lbl');
 let cur=null,busy=false;
 const AV={'Бабай':'babai','Эби':'ebi','Фая':'faya','Рафис':'rafis','Фаниль':'fanil','Милька':'milka','Азалия':'azalia','Тимур':'timur','Самат и Салим':'boys','Самат':'boys','Салим':'boys','Илида':'ilida','Илида (второй жребий)':'ilida'};
@@ -397,7 +417,26 @@ try{if(location.hash==='#reset'){Object.keys(localStorage).filter(k=>k.startsWit
 const DONE=new Set();try{JSON.parse(localStorage.getItem('ss_done_v9')||'[]').forEach(x=>DONE.add(x))}catch(e){}
 let sdb=null;
 const paintDone=()=>{grid.querySelectorAll('.p').forEach(b=>b.classList.toggle('done',DONE.has(b.dataset.g)))};
-const showStat=()=>{document.getElementById('kidwl').hidden=!(cur&&cur.g==='Самат и Салим');document.getElementById('wheel').hidden=true;document.getElementById('who').hidden=true;const s=document.getElementById('stat');s.hidden=false;s.scrollIntoView({behavior:'smooth'})};
+const showStat=()=>{buildWish();document.getElementById('wheel').hidden=true;document.getElementById('who').hidden=true;const s=document.getElementById('stat');s.hidden=false;s.scrollIntoView({behavior:'smooth'})};
+const WURL='https://script.google.com/macros/s/AKfycbwXck63OJjQIGpzWAkAz1ASSI2h5e-DsGR_idUu3NXws1T607HxEPDZEbkw0RcUP7Dd/exec',WON=WURL.startsWith('https://');
+const wq=p=>fetch(WURL+'?'+new URLSearchParams(p)).then(r=>r.json());
+const buildWish=()=>{const fm=document.getElementById('wform');if(!WON||!cur){fm.hidden=true;return}
+ const who=cur.g==='Самат и Салим'?['Самат','Салим']:[cur.g];const fs=document.getElementById('wfields');fs.innerHTML='';
+ document.getElementById('wfp').textContent=cur.g==='Тимур'?'Тебе вся семья дарит общий подарок. Напиши, что хочешь — ссылку или пару слов.':who.length>1?'Что бы вы хотели получить? Каждый пишет своё — ссылку на подарок или пару слов. Увидит только ваш Санта.':'Что бы ты хотел(а) получить? Вставь ссылку на подарок или напиши пару слов. Увидит только твой Санта.';
+ who.forEach(n=>{const id='wt_'+n;if(who.length>1){const l=document.createElement('label');l.htmlFor=id;l.textContent=n;fs.append(l)}const ta=document.createElement('textarea');ta.id=id;ta.dataset.n=n;ta.maxLength=1000;ta.placeholder='Например: ссылка на Ozon или «тёплые носки, 42 размер»';fs.append(ta)});
+ document.getElementById('wmsg').textContent='';fm.hidden=false};
+document.getElementById('wform').addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('wsend'),m=document.getElementById('wmsg');
+ const tas=[...document.querySelectorAll('#wfields textarea')].filter(x=>x.value.trim());if(!tas.length){m.textContent='Сначала напиши хотелку';return}
+ b.disabled=true;m.textContent='Отправляю…';
+ try{for(const ta of tas){const r=await wq({add:1,name:ta.dataset.n,text:ta.value.trim()});if(!r.ok)throw 0;ta.value=''}m.textContent='Готово! Санта увидит. Можно добавить ещё одну.'}
+ catch(x){m.textContent='Не отправилось. Проверь интернет и попробуй ещё раз.'}b.disabled=false});
+const linkify=(el,s)=>{s.split(/(https?:\/\/\S+)/).forEach((part,i)=>{if(i%2){const a=document.createElement('a');a.href=part;a.target='_blank';a.rel='noopener';a.textContent=part.length>48?part.slice(0,45)+'…':part;el.append(a)}else el.append(part)})};
+const fillWish=(box,l,name,empty)=>{box.hidden=false;l.textContent='Загружаю…';
+ wq({name}).then(r=>{l.textContent='';const it=(r.items||[]);if(!it.length){l.textContent=empty;return}
+  it.forEach(s=>{const p=document.createElement('p');linkify(p,'• '+s);l.append(p)})}).catch(()=>{l.textContent='Не получилось загрузить. Попробуй позже.'})};
+const loadWish=who=>{const bt=document.getElementById('rwisht');bt.hidden=true;if(!WON){document.getElementById('rwish').hidden=true;return}
+ fillWish(document.getElementById('rwish'),document.getElementById('rwl'),who,'Пока ничего не написал(а). Загляни позже — нажми на себя и прокрути ещё раз, колесо покажет того же человека.');
+ if(cur&&cur.g==='Илида')fillWish(bt,document.getElementById('rwlt'),'Тимур','Тимур пока ничего не написал.')};
 const markDone=g=>{if(DONE.has(g))return;DONE.add(g);try{localStorage.setItem('ss_done_v9',JSON.stringify([...DONE]))}catch(e){}
 };
 document.getElementById('rclose').onclick=()=>{document.getElementById('rmodal').hidden=true;if(cur)markDone(cur.g);paintDone();showStat()};
@@ -433,7 +472,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();if(!cur||busy)return;
    const rb=document.getElementById('rbig');rb.innerHTML='';if(AV[who]){const im=document.createElement('img');im.src='av/'+AV[who]+'.jpg';im.alt=who;rb.append(im)}else rb.textContent=who[0];
    document.getElementById('rname').textContent=who;
    document.getElementById('rnick').textContent=NK[who]?NK[who][0]:'';
-   document.getElementById('rjoke').textContent=JK[who]?(s=>s.charAt(0).toUpperCase()+s.slice(1))(JK[who].replace(/^Учти:\s*/,'')):'';document.getElementById('rnote').textContent=(cur.g==='Самат и Салим'?'Выберите подарок вдвоём — мама с папой помогут.':cur.g==='Тимур'?'Передай подарок Азалии — она привезёт его на праздник.':'Купить, заказать или сделать своими руками — решать тебе.')+((who==='Самат'||who==='Салим')?' Свои хотелки мальчишки пришлют в Макс — загляни туда.':'');
+   document.getElementById('rjoke').textContent=JK[who]?(s=>s.charAt(0).toUpperCase()+s.slice(1))(JK[who].replace(/^Учти:\s*/,'')):'';document.getElementById('rnote').textContent=(cur.g==='Самат и Салим'?'Выберите подарок вдвоём — мама с папой помогут.':cur.g==='Тимур'?'Передай подарок Азалии — она привезёт его на праздник.':'Купить, заказать или сделать своими руками — решать тебе.')+' Сумма — 2000 ₽.';loadWish(who);
    const m=document.getElementById('rmodal');m.hidden=false},reduce?50:5400);
  }catch(x){err.textContent='Не получилось открыть результат. Обнови страницу и попробуй ещё раз.';busy=false}
 });
